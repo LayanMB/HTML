@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Love for Aura</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(to bottom, #ffdde1, #ee9ca7);
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      font-family: 'Arial', sans-serif;
+    }
+
+    h1 {
+      color: white;
+      text-shadow: 2px 2px 6px rgba(0,0,0,0.3);
+      font-size: 2.5em;
+      margin-bottom: 30px;
+      text-align: center;
+    }
+
+    button {
+      background: #ff4d6d;
+      color: white;
+      border: none;
+      padding: 15px 30px;
+      border-radius: 25px;
+      font-size: 1.2em;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      transition: transform 0.2s;
+    }
+    button:hover {
+      transform: scale(1.1);
+      background: #ff1e4d;
+    }
+
+    .falling {
+      position: absolute;
+      top: -50px;
+      font-size: 24px;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh);
+      }
+    }
+
+    #player {
+      margin-top: 20px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <h1>❤️ This page is full of love for you Aura ❤️</h1>
+  <button onclick="playSong()">Click here Aura</button>
+
+  <!-- يوتيوب iframe -->
+  <div id="player">
+    <iframe width="560" height="315" 
+      src="https://www.youtube.com/embed/8vZ73_j6XSA?autoplay=1"
+      title="YouTube video player" frameborder="0" 
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+      allowfullscreen>
+    </iframe>
+  </div>
+
+  <script>
+    // قلوب وورود تتساقط
+    function createFalling() {
+      const el = document.createElement("div");
+      el.classList.add("falling");
+      el.innerText = Math.random() > 0.5 ? "💖" : "🌹";
+      el.style.left = Math.random() * window.innerWidth + "px";
+      el.style.animationDuration = (3 + Math.random() * 5) + "s";
+      document.body.appendChild(el);
+
+      setTimeout(() => {
+        el.remove();
+      }, 8000);
+    }
+    setInterval(createFalling, 500);
+
+    // أول ضغطة يظهر مشغل يوتيوب ويشتغل
+    let firstClick = true;
+    function playSong() {
+      if (firstClick) {
+        firstClick = false;
+        document.getElementById("player").style.display = "block";
+      }
+    }
+  </script>
+</body>
+</html>
